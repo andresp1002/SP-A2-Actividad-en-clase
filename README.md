@@ -89,7 +89,18 @@ python client.py
 ## 8. Preguntas de Control
 
 - ¿Qué diferencia hay entre una RPC unary y server-streaming?
+Una RPC Unary funciona como una llamada normal. El cliente envía una sola solicitud al servidor y recibe una única respuesta. 
+
+Una RPC Server-Streaming también comienza con una sola solicitud desde el cliente, pero el servidor responde con múltiples mensajes enviados en secuencia. El cliente los recibe uno por uno, normalmente dentro de un bucle. 
 - ¿Cómo manejarías el caso de una tasa no encontrada en el servidor?
+1. Asignar un código de error apropiado, por ejemplo:
+context.set_code(grpc.StatusCode.NOT_FOUND)
+
+2. Enviar un mensaje descriptivo del error, como:
+context.set_details(f"Tasa no encontrada para {from_c} -> {to_c}")
+
+3. Retornar un mensaje vacío o terminar la función inmediatamente:
+return currency_pb2.ConvertReply()
 
 ## 9. Sugerencias de APIs para Tasas en Tiempo Real
 
